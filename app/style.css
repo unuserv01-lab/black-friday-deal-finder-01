@@ -1,0 +1,73 @@
+/* DealCourt — verdict-first dense table. No external fonts or images. */
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 1180px; padding: 0 16px 48px;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #16181d; background: #f7f5f0;
+}
+header {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  padding: 14px 0 10px; border-bottom: 3px solid #16181d;
+}
+.brand { font-size: 28px; font-weight: 800; color: inherit; text-decoration: none; letter-spacing: -0.5px; }
+.tagline { color: #555; font-size: 15px; }
+a { color: #0b5d3b; }
+.lede { max-width: 980px; margin: 14px 0 10px; color: #333; }
+#controls {
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end;
+  padding: 12px; background: #fff; border: 1px solid #ddd; border-radius: 8px;
+}
+#controls label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #555; }
+#controls input, #controls select {
+  font: 15px/1.3 system-ui, sans-serif; padding: 7px 9px;
+  border: 1px solid #bbb; border-radius: 6px; background: #fff; color: #16181d;
+}
+#controls input[type="search"] { min-width: 220px; }
+#reset { font: 600 14px system-ui, sans-serif; padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; background: #eee; cursor: pointer; }
+#reset:hover { background: #e0e0e0; }
+#summary { margin: 10px 2px; font-size: 15px; }
+.v-buy { color: #0b6b34; font-weight: 700; }
+.v-maybe { color: #8a6100; font-weight: 700; }
+.v-skip { color: #666; font-weight: 700; }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #555; background: #faf9f6; position: sticky; top: 0; }
+.num { white-space: nowrap; }
+.pct { font-weight: 800; font-size: 17px; }
+.title { font-weight: 650; text-decoration: none; color: #16181d; }
+.title:hover { text-decoration: underline; }
+.cat { display: block; font-size: 12px; color: #777; }
+.checked { white-space: nowrap; font-size: 13px; color: #555; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
+.badge.v-buy { background: #0b6b34; color: #fff; }
+.badge.v-maybe { background: #f2c94c; color: #3d2c00; }
+.badge.v-skip { background: #e3e3e3; color: #555; }
+tr.deal:hover { background: #fbf8f1; }
+tr.open { background: #fdf6e3; }
+tr.detail td { background: #fdf6e3; font-size: 14.5px; }
+tr.detail p { margin: 6px 0; }
+.store-link { display: inline-block; font-weight: 700; padding: 6px 12px; background: #0b5d3b; color: #fff; border-radius: 6px; text-decoration: none; margin-right: 12px; }
+.store-link:hover { background: #094c31; }
+.empty { padding: 28px 12px; text-align: center; color: #666; }
+.foot { color: #666; font-size: 13.5px; max-width: 980px; }
+footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #ddd; color: #777; font-size: 13px; }
+
+@media (max-width: 640px) {
+  body { padding: 0 10px 40px; font-size: 15px; }
+  .brand { font-size: 24px; }
+  #controls input[type="search"] { min-width: 0; width: 100%; }
+  #controls label { flex: 1 1 44%; }
+  #controls label:first-child { flex-basis: 100%; }
+  .table-wrap { border: 0; background: transparent; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  table { min-width: 0; }
+  tr.deal { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; padding: 4px 2px; }
+  tr.deal td { border-bottom: 0; padding: 3px 12px; }
+  tr.deal td::before { content: attr(data-label) ": "; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #888; }
+  tr.deal td:first-child::before { content: ""; }
+  tr.deal td:first-child { font-size: 16px; padding-top: 10px; }
+  tr.detail { background: #fff; border: 1px solid #ddd; border-radius: 8px; margin: -4px 0 10px; }
+  tr.detail td { background: transparent; }
+}
